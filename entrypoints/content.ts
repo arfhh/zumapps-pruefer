@@ -1,3 +1,4 @@
+import { setHtml } from '../lib/html';
 // ZUMApps-Prüfer – Inhaltsskript: oben rechts auf der Übersichtsseite apps.zum.de/admin/content ein schmaler Icon-Reiter (nur dort). Ein Klick blendet das Prüfer-Fenster
 // (die Panel-Seite der Erweiterung in einem Rahmen, ca. 1/3 der Breite) über der Seite ein oder aus.
 // Es liest nichts von der Seite, ändert nichts an ihr und stellt keine Anfragen; alle Netzzugriffe macht das Panel.
@@ -26,7 +27,7 @@ export default defineContentScript({
     const host = document.createElement('div');
     host.id = 'zumapps-pruefer-knopf';
     const root = host.attachShadow({ mode: 'closed' });
-    root.innerHTML = `
+    setHtml(root, `
       <style>
         *{box-sizing:border-box}
         .reiter{all:initial;position:fixed;top:0;right:0;z-index:2147483000;width:34px;height:48px;cursor:pointer;
@@ -49,7 +50,7 @@ export default defineContentScript({
       <button type="button" class="reiter" id="r" title="ZUMApps-Prüfer ein-/ausblenden" aria-label="ZUMApps-Prüfer ein-/ausblenden">${SVG}</button>
       <div class="fenster" id="f" role="dialog" aria-label="ZUMApps-Prüfer">
         <div class="kopf">${SVG}<b>ZUMApps-Prüfer</b><button type="button" id="z" title="Schließen" aria-label="Schließen">×</button></div>
-      </div>`;
+      </div>`);
     const fenster = root.getElementById('f') as HTMLElement;
     let rahmen: HTMLIFrameElement | undefined;
     const setze = (o: boolean) => {

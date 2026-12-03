@@ -3,6 +3,7 @@
 // wann der Admin den Kommentar mit „Speichern“ abgeschickt hat. Danach öffnet es die nächste App.
 // Es klickt nicht selbst auf „Speichern“ (Antibot-Schutz bleibt unangetastet).
 import { erkennung, feedbackHtml, kompakt, ladeFeedbackLauf, naechsterOffener, setzeStatus, type FeedbackEintrag } from '../lib/feedback';
+import { setHtml } from '../lib/html';
 
 export default defineContentScript({
   matches: ['https://apps.zum.de/apps/*', 'https://my.apps.zum.de/apps/*'],
@@ -21,7 +22,7 @@ export default defineContentScript({
     // ---- Leiste ----
     const host = document.createElement('div');
     const root = host.attachShadow({ mode: 'closed' });
-    root.innerHTML = `<style>
+    setHtml(root, `<style>
       .l{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#0b57d0;color:#fff;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
         padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
       .l.ok{background:#1e7d43}.l.fehler{background:#b3261e}
@@ -32,11 +33,11 @@ export default defineContentScript({
     <div class="l" id="l"><div class="t" id="t"></div>
       <button id="hin">Zum Feedback-Feld</button>
       <button id="erl" class="leise" title="Nur benutzen, wenn der Kommentar sicher gespeichert ist">Ist gespeichert – weiter</button>
-      <button id="ueb" class="leise">Diese App überspringen</button></div>`;
+      <button id="ueb" class="leise">Diese App überspringen</button></div>`);
     document.documentElement.appendChild(host);
     const leiste = root.getElementById('l')!;
     const t = root.getElementById('t')!;
-    const zeige = (html: string, art: '' | 'ok' | 'fehler' = '') => { t.innerHTML = html; leiste.className = 'l ' + art; };
+    const zeige = (html: string, art: '' | 'ok' | 'fehler' = '') => { setHtml(t, html); leiste.className = 'l ' + art; };
     zeige(`<b>ZUMApps-Prüfer – Feedback ${nr} von ${gesamt} (App ${id}, ${eintrag.code})</b><br>Text wird eingetragen …`);
 
     // ---- Text eintragen (über das MAIN-Welt-Skript) ----

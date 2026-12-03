@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { addHtml, setHtml } from '../../lib/html';
 import { imEigenenTab, ladeProjektordner, ordnerUnterstuetzt, vergissProjektordner, waehleProjektordner } from '../../lib/ordner';
 import { berichtHtml, datumKurz, ESC } from '../../lib/bericht';
 import { erstellePlan, fuehrePlanAus, parseEntscheidungen, type EntscheidungsJson, type PlanZeile } from '../../lib/entscheidung';
@@ -215,7 +216,7 @@ function aktualisiereAnzeige() {
     : `Es gibt eine neuere Version (${versionHinweis.aktuell}, du hast ${MEINE_VERSION}). ${versionHinweis.neu ? 'Neu: ' + versionHinweis.neu + '. ' : ''}Du kannst weiterarbeiten.`;
   const f = faelligeIds(stand).length;
   const nA = stand.ausstehend.length;
-  $('zaehler').innerHTML = `Apps geprüft: <b class="ok">${stand.geprueft.komplett + stand.geprueft.aktuell}</b> · Aktuell geprüft: <b class="ok">${stand.geprueft.aktuell}</b> · Ausstehend: <b class="offen">${nA}</b>${f ? ` <span class="faellig">(davon fällig ${f})</span>` : ''}`;
+  setHtml($('zaehler'), `Apps geprüft: <b class="ok">${stand.geprueft.komplett + stand.geprueft.aktuell}</b> · Aktuell geprüft: <b class="ok">${stand.geprueft.aktuell}</b> · Ausstehend: <b class="offen">${nA}</b>${f ? ` <span class="faellig">(davon fällig ${f})</span>` : ''}`);
   $('standText').textContent = `Stand-App ${standId}: Komplett bis ID ${stand.komplett} · nur © bis ID ${stand.komplettC} · Aktuell bis ${stand.aktuell ? kurz(stand.aktuell.iso) + ' (ID ' + stand.aktuell.id + ')' : '–'}`;
   $('aktuellInfo').textContent = stand.aktuell ? `Aktueller Stand: ${kurz(stand.aktuell.iso)}. Fällige Altfälle (${f}) kommen zuerst ins nächste Paket.` : 'Der Stand ist noch leer. Bitte ein Startdatum wählen.';
   $('startDatumBox').hidden = !!stand.aktuell;
@@ -223,7 +224,7 @@ function aktualisiereAnzeige() {
   $('komplettCInfo').textContent = `„Komplett nur ©“ steht bei ID ${stand.komplettC} (${stand.geprueft.komplettC} Apps gelesen).`;
   $('offenBox').hidden = !offen;
   if (offen) {
-    $('offenText').innerHTML = `<strong>Offen (${offen.strang}):</strong> ${offen.ids.length} Fälle zu klären. ${ESC(offen.zusammenfassung)}`;
+    setHtml($('offenText'), `<strong>Offen (${offen.strang}):</strong> ${offen.ids.length} Fälle zu klären. ${ESC(offen.zusammenfassung)}`);
     $('paketLaden').toggleAttribute('hidden', offen.ids.length === 0);
     $('chatPaketLaden').toggleAttribute('hidden', offen.ids.length === 0);
     $('kiPaketLaden').toggleAttribute('hidden', offen.ids.length === 0 || !kiBereit(kiEinst));
@@ -446,7 +447,7 @@ async function kiSchritt(text: string, bilder: ReturnType<typeof bilderFuerKi>['
     kiZeile('ki', antwort || '(leere Antwort – schreib „weiter“)');
     const json = findeEntscheidungsJson(antwort);
     if (json) {
-      $('planBox').innerHTML = '';
+      setHtml($('planBox'), '');
       $('aufraeumBox').hidden = true;
       $('eingabeTeil').hidden = false;
       ($('jsonText') as HTMLTextAreaElement).value = json;
@@ -504,7 +505,7 @@ function planTabelle() {
     const fb = p.feedback ? `<details><summary>ja (${p.feedback.length} Zeichen)</summary><div class="fbtext">${ESC(p.feedback).replace(/\n/g, '<br>')}</div></details>` : '–';
     return `<tr class="${p.abgelehnt ? 'abgelehnt' : p.aktion === 'loeschen' ? 'loeschen' : ''}"><td><a href="https://apps.zum.de/apps/${p.id}" target="_blank" rel="noreferrer">${p.id}</a></td><td>${ESC(p.code)}</td><td>${ESC(aktion ?? '')}</td><td>${ESC(p.notiz)}</td><td>${fb}</td></tr>`;
   });
-  $('planBox').innerHTML = `<table><thead><tr><th>App</th><th>Code</th><th>Aktion</th><th>Notiz</th><th>Feedback</th></tr></thead><tbody>${z.join('')}</tbody></table>`;
+  setHtml($('planBox'), `<table><thead><tr><th>App</th><th>Code</th><th>Aktion</th><th>Notiz</th><th>Feedback</th></tr></thead><tbody>${z.join('')}</tbody></table>`);
 }
 
 async function planPruefen(): Promise<boolean> {
@@ -530,8 +531,8 @@ async function planPruefen(): Promise<boolean> {
   planTabelle();
   const neuA = j.anbieterNeu ?? [];
   if (neuA.length) {
-    $('planBox').innerHTML += `<p><b>Neue Anbieter für die gemeinsame Liste (werden beim Ausführen eingetragen):</b></p><table><thead><tr><th>Anbieter</th><th>Liste</th><th>Hinweis</th></tr></thead><tbody>${neuA
-      .map((a) => `<tr><td>${ESC(a.begriff)}</td><td>${ESC(GRUPPEN_NAME[a.gruppe])}</td><td>${ESC(a.hinweis)}</td></tr>`).join('')}</tbody></table>`;
+    addHtml($('planBox'), `<p><b>Neue Anbieter für die gemeinsame Liste (werden beim Ausführen eingetragen):</b></p><table><thead><tr><th>Anbieter</th><th>Liste</th><th>Hinweis</th></tr></thead><tbody>${neuA
+      .map((a) => `<tr><td>${ESC(a.begriff)}</td><td>${ESC(GRUPPEN_NAME[a.gruppe])}</td><td>${ESC(a.hinweis)}</td></tr>`).join('')}</tbody></table>`);
   }
   const ok = plan.filter((x) => x.aktion).length;
   meldung(`${ok} von ${plan.length} Einträgen ausführbar${ok < plan.length ? ', der Rest ist abgelehnt (rot)' : ''}${neuA.length ? `, ${neuA.length} neue(r) Anbieter` : ''}.`, ok === 0 && !neuA.length);
@@ -546,8 +547,8 @@ function zeigeFeedbackLauf(l: FeedbackLauf | null) {
   const naechster = naechsterOffener(l);
   box.hidden = false;
   einfuegenSichtbar();
-  $('feedbackText').innerHTML = `<b>Feedback-Schritt (Paket ${ESC(l.paket)})</b>: ${n('gesendet')} gespeichert · ${n('uebersprungen')} übersprungen · ${n('offen')} offen.<br>`
-    + (naechster ? `Als Nächstes: <a href="https://apps.zum.de/apps/${naechster.id}" target="_blank" rel="noreferrer">App ${naechster.id}</a>. Der Text ist dort schon eingetragen, du klickst selbst auf „Speichern“.` : 'Alle Feedbacks erledigt – jetzt werden Apps offline genommen und der Stand geschrieben.');
+  setHtml($('feedbackText'), `<b>Feedback-Schritt (Paket ${ESC(l.paket)})</b>: ${n('gesendet')} gespeichert · ${n('uebersprungen')} übersprungen · ${n('offen')} offen.<br>`
+    + (naechster ? `Als Nächstes: <a href="https://apps.zum.de/apps/${naechster.id}" target="_blank" rel="noreferrer">App ${naechster.id}</a>. Der Text ist dort schon eingetragen, du klickst selbst auf „Speichern“.` : 'Alle Feedbacks erledigt – jetzt werden Apps offline genommen und der Stand geschrieben.'));
   $('feedbackWeiterBtn').textContent = naechster ? 'Nächste App öffnen' : 'Ausführung fortsetzen';
 }
 
@@ -696,9 +697,9 @@ async function ausfuehren(): Promise<boolean> {
 
 let eigenerAbschluss = '';
 function zeigeErgebnisTabelle(zeilen: { id: string; code: string; ok: boolean; text: string }[]) {
-  $('planBox').innerHTML = `<table><thead><tr><th>App</th><th>Code</th><th>Ergebnis</th></tr></thead><tbody>${zeilen
+  setHtml($('planBox'), `<table><thead><tr><th>App</th><th>Code</th><th>Ergebnis</th></tr></thead><tbody>${zeilen
     .map((e) => `<tr class="${e.ok ? '' : 'abgelehnt'}"><td><a href="https://apps.zum.de/apps/${e.id}" target="_blank" rel="noreferrer">${e.id}</a></td><td>${ESC(e.code)}</td><td>${ESC(e.text)}</td></tr>`)
-    .join('')}</tbody></table>`;
+    .join('')}</tbody></table>`);
 }
 
 /** Ergebnis eines Laufs zeigen, den ein anderes Prüfer-Fenster ausgeführt hat (0.15.4). */
@@ -726,7 +727,7 @@ function kastenSchliessen() {
   void speichereAbschluss(null); // auch in den anderen Prüfer-Fenstern schließen
 }
 function kastenAnzeigeZu() {
-  $('planBox').innerHTML = '';
+  setHtml($('planBox'), '');
   $('aufraeumBox').hidden = true;
   $('eingabeTeil').hidden = false;
   einfuegenSichtbar();

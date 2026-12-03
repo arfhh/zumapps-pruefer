@@ -2,7 +2,7 @@
   "name": "zumapps-pruefer",
   "description": "ZUMApps-Prüfer: liest veröffentlichte H5P-Apps auf apps.zum.de und sortiert Bilder-Lizenzen vor (nur lesen).",
   "private": true,
-  "version": "0.15.5",
+  "version": "0.15.6",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -13,6 +13,7 @@
     "lint": "tsc --noEmit",
     "lint:ext": "web-ext lint --source-dir=Erweiterung/chrome-mv3",
     "paket": "bash scripts/paketieren.sh",
+    "paket-firefox": "bash scripts/paketieren-firefox.sh",
     "postinstall": "wxt prepare"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-# ZUMApps-Prüfer 0.15.5
+# ZUMApps-Prüfer 0.15.6
 
 Chrome-Erweiterung (Manifest V3, gebaut mit WXT) für die **Admins von ZUMApps** (`apps.zum.de`).
 Sie prüft veröffentlichte H5P-Apps im eingeloggten Browser auf Bilder-Lizenzen (Ampel Rot/Gelb/Grün), arbeitet **in zwei Strängen** (Komplett und Aktuell), führt den gemeinsamen **Arbeitsstand** in einer Stand-App und setzt Entscheidungen aus Cowork (offline nehmen, löschen) **erst nach deiner Bestätigung** um.
@@ -7,15 +7,26 @@ Sie prüft veröffentlichte H5P-Apps im eingeloggten Browser auf Bilder-Lizenzen
 
 | Datei | Link |
 |---|---|
-| **Erweiterung** (Chrome, entpackt laden) | [zumapps-pruefer.zip](https://github.com/arfhh/zumapps-pruefer/raw/main/dist/zumapps-pruefer.zip) |
+| **Chrome und Firefox** (ZIP mit beiden Fassungen und dieser README) | [zumapps-pruefer.zip](https://github.com/arfhh/zumapps-pruefer/raw/main/dist/zumapps-pruefer.zip) |
+| **Nur Firefox** (von Mozilla signierte Datei) | [zumapps-pruefer-firefox.xpi](https://github.com/arfhh/zumapps-pruefer/raw/main/dist/zumapps-pruefer-firefox.xpi) |
 | **Skill für Claude** (Prüfregeln, Codes, Feedback) | [3-zumapps-pruefung.zip](https://github.com/arfhh/zumapps-pruefer/raw/main/dist/3-zumapps-pruefung.zip) |
 
 Die Links ändern sich nie und liefern immer den aktuellen Stand. Frühere Fassungen stehen unter [Releases](https://github.com/arfhh/zumapps-pruefer/releases).
 
-**Installieren:** ZIP entpacken, Ordner `zumapps-pruefer-chrom` an einen festen Ort legen → in Chrome `chrome://extensions` → Entwicklermodus → „Entpackte Erweiterung laden“ → diesen Ordner wählen.
-**Aktualisieren:** neue ZIP laden, entpacken, den Ordner `zumapps-pruefer-chrom` über den alten kopieren, in `chrome://extensions` beim Prüfer auf ↻ klicken und die offene apps.zum.de-Seite neu laden. Aktuelle Versionsnummer: siehe `manifest.json` im Ordner bzw. Kopf dieser Datei.
+**Chrome – installieren:** ZIP entpacken, Ordner `zumapps-pruefer-chrom` an einen festen Ort legen → in Chrome `chrome://extensions` → Entwicklermodus → „Entpackte Erweiterung laden“ → diesen Ordner wählen.
+
+**Chrome – aktualisieren:** neue ZIP laden, entpacken, den Ordner `zumapps-pruefer-chrom` über den alten kopieren, in `chrome://extensions` beim Prüfer auf ↻ klicken und die offene apps.zum.de-Seite neu laden.
+
+**Firefox – installieren:** Datei `zumapps-pruefer-firefox.xpi` herunterladen (liegt auch in der ZIP), in Firefox `about:addons` öffnen → Zahnrad → „Add-on aus Datei installieren…“ → die `.xpi` wählen. Ab Firefox 128. Ein Update installierst du genauso über die alte Version. Hinweis: In Firefox gibt es keine Projektordner-Auswahl, die Pakete landen im Download-Ordner.
+
+Aktuelle Versionsnummer: siehe Kopf dieser Datei.
 
 > **Vorsortierung, keine Rechtsprüfung.** Die Erweiterung urteilt nicht; sie zeigt „verdächtig“ oder „unklar“ mit Begründung. Die Entscheidung trifft immer ein Mensch (mit Cowork als Hilfe).
+
+## Neu in 0.15.6
+
+- **Firefox-Fassung** (ab Firefox 128): gleiche Funktionen; die Ordnerauswahl für Import/Output gibt es dort nicht, Pakete gehen in den Download-Ordner. Bau: `npm run paket-firefox`.
+- Intern: alle `innerHTML`-Zuweisungen laufen über `lib/html.ts` (DOMParser), damit die Firefox-Prüfung (addons.mozilla.org) keine Warnung mehr meldet. Keine Änderung für Chrome-Nutzer.
 
 ## Neu in 0.15.5
 
