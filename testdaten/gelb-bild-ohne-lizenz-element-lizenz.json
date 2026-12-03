@@ -1,0 +1,25 @@
+{
+ "content": {
+  "library": "H5P.ImageHotspots 1.10",
+  "metadata": {
+   "title": "X",
+   "license": "CC BY",
+   "licenseVersion": "4.0",
+   "authors": [
+    {
+     "name": "Frau Muster"
+    }
+   ],
+   "source": ""
+  },
+  "params": {
+   "image": {
+    "path": "images/x.jpg",
+    "mime": "image/jpeg",
+    "copyright": {
+     "license": "U"
+    }
+   }
+  }
+ }
+}

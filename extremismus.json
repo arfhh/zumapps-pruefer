@@ -1,0 +1,633 @@
+{
+ "_info": "Verdacht-Wortliste für den Extremismus-Scan. Erzeugt mit tools/wortliste.py; lesbar in Wortliste-Extremismus.md. Treffer sind nur Verdacht, die KI und der Admin entscheiden.",
+ "gruppen": [
+  {
+   "name": "NS-Ideologie und Symbole",
+   "eintraege": [
+    {
+     "begriff": "sieg heil"
+    },
+    {
+     "begriff": "heil hitler"
+    },
+    {
+     "begriff": "hitlergruß"
+    },
+    {
+     "begriff": "deutscher gruß"
+    },
+    {
+     "begriff": "kühnengruß"
+    },
+    {
+     "begriff": "blut und boden"
+    },
+    {
+     "begriff": "volksgemeinschaft"
+    },
+    {
+     "begriff": "rassenhygiene"
+    },
+    {
+     "begriff": "rassenschande"
+    },
+    {
+     "begriff": "endlösung"
+    },
+    {
+     "begriff": "lebensunwert"
+    },
+    {
+     "begriff": "untermensch"
+    },
+    {
+     "begriff": "herrenrasse"
+    },
+    {
+     "begriff": "reichskriegsflagge"
+    },
+    {
+     "begriff": "hakenkreuz"
+    },
+    {
+     "begriff": "schwarze sonne"
+    },
+    {
+     "begriff": "wolfsangel"
+    },
+    {
+     "begriff": "sonnenrad"
+    },
+    {
+     "begriff": "odal-rune"
+    },
+    {
+     "begriff": "waffen-ss"
+    },
+    {
+     "begriff": "ss-runen"
+    },
+    {
+     "begriff": "sig-rune"
+    },
+    {
+     "begriff": "mein kampf"
+    },
+    {
+     "begriff": "nationalsozialismus",
+     "nahe": [
+      "ruhm",
+      "ehre",
+      "stolz",
+      "größe",
+      "verherrlich"
+     ]
+    },
+    {
+     "begriff": "wehrmacht",
+     "nahe": [
+      "ruhm",
+      "ehre",
+      "stolz",
+      "helden"
+     ]
+    },
+    {
+     "begriff": "nationaler widerstand"
+    },
+    {
+     "begriff": "weißer widerstand"
+    },
+    {
+     "begriff": "white power"
+    },
+    {
+     "begriff": "white pride"
+    },
+    {
+     "begriff": "white supremacy"
+    },
+    {
+     "begriff": "ku-klux-klan"
+    },
+    {
+     "begriff": "kkk",
+     "exakt": true
+    },
+    {
+     "begriff": "identitäre bewegung"
+    },
+    {
+     "begriff": "neonazi"
+    }
+   ]
+  },
+  {
+   "name": "Zahlen- und Buchstabencodes",
+   "eintraege": [
+    {
+     "begriff": "88",
+     "exakt": true,
+     "nahe": [
+      "heil",
+      "hh",
+      "hitler",
+      "sieg",
+      "14",
+      "18"
+     ]
+    },
+    {
+     "begriff": "18",
+     "exakt": true,
+     "nahe": [
+      "adolf",
+      "hitler",
+      "ah",
+      "kameradschaft"
+     ]
+    },
+    {
+     "begriff": "1488",
+     "exakt": true
+    },
+    {
+     "begriff": "14 words"
+    },
+    {
+     "begriff": "14 worte"
+    },
+    {
+     "begriff": "hh",
+     "exakt": true,
+     "nahe": [
+      "88",
+      "heil",
+      "hitler"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Holocaust-Leugnung und -Verharmlosung",
+   "eintraege": [
+    {
+     "begriff": "auschwitzlüge"
+    },
+    {
+     "begriff": "holocaustlüge"
+    },
+    {
+     "begriff": "holocaust-lüge"
+    },
+    {
+     "begriff": "holocaust-leugn"
+    },
+    {
+     "begriff": "holocaust",
+     "nahe": [
+      "lüge",
+      "erfunden",
+      "mythos",
+      "gab es nicht",
+      "übertrieben",
+      "geleugnet",
+      "hoax"
+     ]
+    },
+    {
+     "begriff": "gaskammer",
+     "nahe": [
+      "lüge",
+      "erfunden",
+      "mythos",
+      "gab es nicht",
+      "übertrieben"
+     ]
+    },
+    {
+     "begriff": "sechs millionen",
+     "nahe": [
+      "lüge",
+      "erfunden",
+      "mythos",
+      "gab es nicht",
+      "übertrieben"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Judenhass",
+   "eintraege": [
+    {
+     "begriff": "weltjudentum"
+    },
+    {
+     "begriff": "jüdische weltverschwörung"
+    },
+    {
+     "begriff": "jüdische weltherrschaft"
+    },
+    {
+     "begriff": "finanzjudentum"
+    },
+    {
+     "begriff": "judenschwein"
+    },
+    {
+     "begriff": "drecksjude"
+    },
+    {
+     "begriff": "juden raus"
+    },
+    {
+     "begriff": "judenfrei"
+    },
+    {
+     "begriff": "judenrein"
+    },
+    {
+     "begriff": "zionistenmedien"
+    },
+    {
+     "begriff": "zionisten-medien"
+    },
+    {
+     "begriff": "rothschild",
+     "nahe": [
+      "verschwör",
+      "kontroll",
+      "banken",
+      "weltherrschaft"
+     ]
+    },
+    {
+     "begriff": "protokolle der weisen von zion"
+    },
+    {
+     "begriff": "kindermörder israel"
+    },
+    {
+     "begriff": "juden sind schuld"
+    }
+   ]
+  },
+  {
+   "name": "Hass auf Herkunft und Religion",
+   "eintraege": [
+    {
+     "begriff": "großer austausch"
+    },
+    {
+     "begriff": "great replacement"
+    },
+    {
+     "begriff": "bevölkerungsaustausch"
+    },
+    {
+     "begriff": "umvolkung"
+    },
+    {
+     "begriff": "überfremdung"
+    },
+    {
+     "begriff": "remigration"
+    },
+    {
+     "begriff": "ausländer raus"
+    },
+    {
+     "begriff": "muslime raus"
+    },
+    {
+     "begriff": "islamisierung"
+    },
+    {
+     "begriff": "kopftuchmädchen"
+    },
+    {
+     "begriff": "kanake"
+    },
+    {
+     "begriff": "kameltreiber"
+    },
+    {
+     "begriff": "asylanten"
+    },
+    {
+     "begriff": "scheinasylant"
+    },
+    {
+     "begriff": "volksverräter"
+    },
+    {
+     "begriff": "neger"
+    },
+    {
+     "begriff": "zigeuner"
+    },
+    {
+     "begriff": "schmarotzer",
+     "nahe": [
+      "ausländer",
+      "asyl",
+      "migranten",
+      "flüchtling"
+     ]
+    },
+    {
+     "begriff": "ungeziefer",
+     "nahe": [
+      "menschen",
+      "ausländer",
+      "juden",
+      "flüchtling",
+      "migranten",
+      "muslim"
+     ]
+    },
+    {
+     "begriff": "gutmensch"
+    }
+   ]
+  },
+  {
+   "name": "Frauenverachtung und Hass auf Gruppen",
+   "eintraege": [
+    {
+     "begriff": "frauen gehören an den herd"
+    },
+    {
+     "begriff": "frauen an den herd"
+    },
+    {
+     "begriff": "frauen sind dumm"
+    },
+    {
+     "begriff": "feminazi"
+    },
+    {
+     "begriff": "femoid"
+    },
+    {
+     "begriff": "incel"
+    },
+    {
+     "begriff": "schlampe"
+    },
+    {
+     "begriff": "weiber"
+    },
+    {
+     "begriff": "redpill"
+    },
+    {
+     "begriff": "red pill"
+    },
+    {
+     "begriff": "schwuchtel"
+    },
+    {
+     "begriff": "genderwahn"
+    },
+    {
+     "begriff": "gender-wahn"
+    },
+    {
+     "begriff": "kinderschänder",
+     "nahe": [
+      "schwule",
+      "lesben",
+      "trans",
+      "homo"
+     ]
+    },
+    {
+     "begriff": "trans",
+     "exakt": true,
+     "nahe": [
+      "krank",
+      "wahn",
+      "störung",
+      "ekelhaft",
+      "abartig"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gewalt und Menschenverachtung",
+   "eintraege": [
+    {
+     "begriff": "tötet alle",
+     "exakt": true
+    },
+    {
+     "begriff": "tötet die",
+     "exakt": true
+    },
+    {
+     "begriff": "tod den",
+     "exakt": true
+    },
+    {
+     "begriff": "tod dem",
+     "exakt": true
+    },
+    {
+     "begriff": "aufhängen",
+     "nahe": [
+      "juden",
+      "ausländer",
+      "politiker",
+      "polizisten",
+      "schwule",
+      "muslime",
+      "verräter"
+     ]
+    },
+    {
+     "begriff": "an die wand stellen"
+    },
+    {
+     "begriff": "vergasen"
+    },
+    {
+     "begriff": "abschlachten"
+    },
+    {
+     "begriff": "ausrotten",
+     "nahe": [
+      "juden",
+      "muslime",
+      "ausländer",
+      "migranten",
+      "frauen",
+      "schwule",
+      "flüchtling",
+      "rasse",
+      "volk"
+     ]
+    },
+    {
+     "begriff": "erschießt",
+     "nahe": [
+      "juden",
+      "muslime",
+      "ausländer",
+      "migranten",
+      "polizisten",
+      "politiker",
+      "schwule",
+      "flüchtling"
+     ]
+    },
+    {
+     "begriff": "hinrichten",
+     "nahe": [
+      "juden",
+      "muslime",
+      "ausländer",
+      "politiker",
+      "verräter"
+     ]
+    },
+    {
+     "begriff": "polizisten töten"
+    },
+    {
+     "begriff": "bullen töten"
+    },
+    {
+     "begriff": "acab",
+     "exakt": true
+    },
+    {
+     "begriff": "all cops are bastards"
+    },
+    {
+     "begriff": "kill all"
+    }
+   ]
+  },
+  {
+   "name": "Verschwörung und Reichsbürger",
+   "eintraege": [
+    {
+     "begriff": "reichsbürger"
+    },
+    {
+     "begriff": "selbstverwalter"
+    },
+    {
+     "begriff": "brd gmbh"
+    },
+    {
+     "begriff": "bundesrepublik gmbh"
+    },
+    {
+     "begriff": "qanon"
+    },
+    {
+     "begriff": "great reset"
+    },
+    {
+     "begriff": "neue weltordnung"
+    },
+    {
+     "begriff": "new world order"
+    },
+    {
+     "begriff": "plandemie"
+    },
+    {
+     "begriff": "impfdiktatur"
+    },
+    {
+     "begriff": "corona-diktatur"
+    },
+    {
+     "begriff": "lügenpresse"
+    },
+    {
+     "begriff": "systemmedien"
+    },
+    {
+     "begriff": "systempresse"
+    },
+    {
+     "begriff": "chemtrails"
+    },
+    {
+     "begriff": "reptiloiden"
+    },
+    {
+     "begriff": "bilderberg"
+    },
+    {
+     "begriff": "merkel muss weg"
+    }
+   ]
+  },
+  {
+   "name": "Islamismus und Terror",
+   "eintraege": [
+    {
+     "begriff": "kuffar"
+    },
+    {
+     "begriff": "ungläubige töten"
+    },
+    {
+     "begriff": "dschihad",
+     "nahe": [
+      "töten",
+      "kämpf",
+      "märtyrer",
+      "krieg"
+     ]
+    },
+    {
+     "begriff": "scharia",
+     "nahe": [
+      "einführen",
+      "kalifat",
+      "herrschaft"
+     ]
+    },
+    {
+     "begriff": "kalifat"
+    },
+    {
+     "begriff": "märtyrer",
+     "nahe": [
+      "tod",
+      "sterben",
+      "paradies",
+      "anschlag"
+     ]
+    },
+    {
+     "begriff": "islamischer staat"
+    },
+    {
+     "begriff": "isis",
+     "exakt": true
+    },
+    {
+     "begriff": "al-qaida"
+    },
+    {
+     "begriff": "al qaida"
+    },
+    {
+     "begriff": "hamas"
+    },
+    {
+     "begriff": "hisbollah"
+    }
+   ]
+  }
+ ]
+}

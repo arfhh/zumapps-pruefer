@@ -1,0 +1,13 @@
+node_modules/
+Erweiterung/
+.wxt/
+.output/
+.DS_Store
+vitest.config.ts.timestamp-*.mjs
+# nur die jeweils neueste ZIP-Fassung (fester Name) gehört ins Repo
+dist/*
+!dist/zumapps-pruefer.zip
+!dist/3-zumapps-pruefung.zip
+# interne Arbeitsanweisung
+AUFTRAG-stufe2.md
+_ANLEITUNG-GitHub.md

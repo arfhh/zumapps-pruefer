@@ -1,0 +1,179 @@
+{
+  "_info": "Regeln für die Vorsortierung. Quelle der Bedeutung: 3-zumapps-pruefung/regeln-ampel.md. Stand 07.10.2026. Grundsatz: Ein Medium muss einer wieder aufrufbaren Quelle zugeordnet sein. Listen dürfen von den Admins geändert werden.",
+  "version": "0.2.0",
+  "lizenzenZulaessig": [
+    "CC0 1.0",
+    "CC BY",
+    "CC BY-SA",
+    "PD CC0 1.0",
+    "PD CC PDM"
+  ],
+  "lizenzenUnzulaessig": [
+    "CC BY-NC",
+    "CC BY-ND",
+    "CC BY-NC-SA",
+    "CC BY-NC-ND",
+    "GNU GPL",
+    "C"
+  ],
+  "lizenzUnbekannt": [
+    "U",
+    ""
+  ],
+  "verlageUndPlattformen": [
+    "westermann",
+    "bibox",
+    "klett",
+    "ernst klett",
+    "cornelsen",
+    "schroedel",
+    "diesterweg",
+    "duden",
+    "buchner",
+    "oldenbourg",
+    "scook",
+    "bildungshaus",
+    "schulbuchverlag"
+  ],
+  "eigenLizenzAnbieter": [
+    "pixabay",
+    "pngtree",
+    "canva",
+    "unsplash",
+    "pexels"
+  ],
+  "bezahlAnbieter": [
+    "shutterstock",
+    "gettyimages",
+    "adobe stock",
+    "stock.adobe",
+    "istock",
+    "alamy",
+    "depositphotos",
+    "123rf",
+    "dreamstime"
+  ],
+  "offeneQuellen": {
+    "commons.wikimedia.org": "Dateiseite mit Lizenz abgleichen",
+    "de.wikipedia.org": "Dateiseite mit Lizenz abgleichen",
+    "upload.wikimedia.org": "Dateiseite mit Lizenz abgleichen",
+    "openverse.org": "Lizenzseite abgleichen",
+    "flickr.com": "Lizenzversion gegenprüfen",
+    "pxhere.com": "muss CC0 sein"
+  },
+  "quelleNichtNachvollziehbar": {
+    "privateChatLinks": [
+      "chatgpt.com/c/",
+      "chat.openai.com/c/",
+      "claude.ai/chat/",
+      "gemini.google.com/app/"
+    ],
+    "nurStartseite": true,
+    "wortlisteQuelle": [
+      "internet",
+      "google",
+      "pinterest",
+      "unbekannt",
+      "-"
+    ],
+    "suchmaschinen": [
+      "google.",
+      "bing.com",
+      "duckduckgo.com",
+      "ecosia.org"
+    ],
+    "bildDateiEndungen": [
+      "jpg",
+      "jpeg",
+      "png",
+      "gif",
+      "svg",
+      "webp",
+      "tif",
+      "tiff",
+      "bmp"
+    ]
+  },
+  "kiHinweis": {
+    "autorMuster": [
+      "chatgpt",
+      "dall-e",
+      "dalle",
+      "midjourney",
+      "gemini",
+      "copilot",
+      "firefly",
+      "stable diffusion",
+      "ki"
+    ],
+    "hinweis": "KI-Bild: in Ordnung. Ideal CC0 und Quelle = Link der eigenen App."
+  },
+  "mehrwert": {
+    "generischeTitel": [
+      "test",
+      "übung",
+      "unbenannt",
+      "untitled",
+      "beispiel",
+      "neu",
+      "entwurf",
+      "asdf",
+      "hallo welt"
+    ],
+    "platzhalterTexte": [
+      "hallo welt",
+      "hello world",
+      "lorem ipsum",
+      "asdf",
+      "qwertz",
+      "text eingeben",
+      "insert text",
+      "beispieltext"
+    ],
+    "freiTextTypen": [
+      "Column",
+      "InteractiveBook",
+      "Accordion",
+      "DialogCards",
+      "CoursePresentation",
+      "Dialogcards"
+    ],
+    "listenTextTypen": [
+      "Blanks",
+      "MemoryGame",
+      "FindTheWords",
+      "DragText",
+      "MultiChoice",
+      "TrueFalse",
+      "SingleChoiceSet",
+      "Summary"
+    ],
+    "wenigTextZeichen": 300,
+    "hinweisNurAlsIndiz": false,
+    "aufgabenMin": 3,
+    "inhaltMinZeichen": 80,
+    "verdachtAbIndizien": 2
+  },
+  "ampel": {
+    "rot": [
+      "verlagOderLehrwerkMitOffenerLizenz",
+      "eigenLizenzAnbieterAlsQuelle",
+      "bezahlAnbieterOderWasserzeichen",
+      "lizenzUnzulaessig",
+      "pflichtangabeFehltInVeroeffentlichterApp"
+    ],
+    "gelb": [
+      "quelleFehltOderNichtNachvollziehbar",
+      "lizenzPasstNichtZumAnbieter",
+      "autorNurUrlOderUnbekannt",
+      "bildOhneEigeneLizenzElementLizenzVorhanden",
+      "gleichesBildMitAnderemAutorOderQuelle",
+      "lehrbuchstilBeiPlausiblerAngabe"
+    ],
+    "gruen": [
+      "vollstaendigeAngabenMitDirektlink",
+      "eigenesWerkMitAppLink",
+      "kiBildMitHinweis"
+    ]
+  }
+}

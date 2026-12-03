@@ -1,0 +1,22 @@
+{
+ "presentation": {
+  "slides": [
+   {
+    "slideBackgroundSelector": {
+     "imageSlideBackground": {
+      "path": "images/background-1.jpg",
+      "mime": "image/jpeg",
+      "copyright": {
+       "license": "CC BY",
+       "version": "4.0",
+       "author": "Biologie heute Sek. II, Westermann (2023)",
+       "source": "https://bibox2.westermann.de/buecher/1234/seite/56?x=1&y=2",
+       "title": "Chloroplast"
+      }
+     }
+    },
+    "elements": []
+   }
+  ]
+ }
+}

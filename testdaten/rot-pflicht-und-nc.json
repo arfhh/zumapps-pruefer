@@ -1,0 +1,32 @@
+{
+ "a": {
+  "library": "H5P.Image 1.1",
+  "metadata": {
+   "license": "U",
+   "title": ""
+  },
+  "params": {
+   "file": {
+    "path": "images/a.png"
+   }
+  }
+ },
+ "b": {
+  "library": "H5P.Image 1.1",
+  "metadata": {
+   "license": "CC BY-NC",
+   "licenseVersion": "4.0",
+   "authors": [
+    {
+     "name": "X"
+    }
+   ],
+   "source": "https://example.org/a/b"
+  },
+  "params": {
+   "file": {
+    "path": "images/b.png"
+   }
+  }
+ }
+}

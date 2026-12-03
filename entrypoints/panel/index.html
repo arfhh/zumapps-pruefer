@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZUMApps-Prüfer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>ZUMApps-Prüfer <small id="version"></small></h1>
+    <p class="hinweis">Vorsortierung, keine Rechtsprüfung. Aktionen (offline nehmen, löschen, Stand schreiben) laufen nur nach deiner Bestätigung. Nichts verlässt den Browser.</p>
+  </header>
+  <div id="versionBox" class="meldung" hidden></div>
+  <div id="meldung" class="meldung" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <section class="karte" id="standBox">
+    <div id="zaehler" class="zaehler"></div>
+    <div id="standText" class="status">Stand wird geladen …</div>
+    <div class="knoepfe"><button id="standNeu">Stand neu laden</button></div>
+  </section>
+
+  <section class="karte" id="offenBox" hidden>
+    <div id="offenText"></div>
+    <ol class="schritte">
+      <li><b>Mit Claude Cowork:</b> „Paket laden + Claude-Prompt (Cowork)“ – ZIP mit Daten und Bildern wird heruntergeladen, der Prompt liegt in der Zwischenablage. ZIP in Import legen und entpacken, Prompt in Cowork einfügen.</li>
+      <li><b>Ohne Cowork</b> (ChatGPT, Claude.ai …): „Paket laden + Chat-Prompt“ – ein schlankes ZIP (nur CHAT-PAKET.txt und Bilder mit Bedenken, kein Backup) wird heruntergeladen, ein kurzer Startprompt liegt in der Zwischenablage. In einem neuen Chat das ZIP hochladen, Startprompt einfügen und abschicken (ohne ZIP-Upload: „Chat-Paket als Text kopieren“); die Bilder in der App unter „Einbetten“/„Rechte“ ansehen.</li>
+      <li>Fall für Fall besprechen; am Ende das JSON der KI unten im Feld <b>Ergebnis der KI einfügen</b> einfügen, prüfen und ausführen.</li>
+    </ol>
+    <div class="knoepfe">
+      <button id="paketLaden" class="primaer">Paket laden + Claude-Prompt (Cowork)</button>
+      <button id="chatPaketLaden" class="primaer">Paket laden + Chat-Prompt (ChatGPT/Claude.ai)</button>
+      <button id="kiPaketLaden" class="primaer" hidden>Paket laden + KI im Panel prüfen</button>
+      <button id="chatPaketBtn" hidden>Chat-Paket als Text kopieren</button>
+      <button id="offenVerwerfen">Offene Liste verwerfen</button>
+    </div>
+  </section>
+
+  <section class="karte" id="kiBox" hidden>
+    <h2 class="titel">KI im Panel <span id="kiName" class="status"></span></h2>
+    <div id="kiLog" class="kilog"></div>
+    <textarea id="kiEingabe" rows="3" placeholder="Deine Antwort an die KI (z. B. „OK“, „lieber B1“, „weiter“) – Strg/⌘+Enter sendet"></textarea>
+    <div class="knoepfe">
+      <button id="kiSenden" class="primaer">Senden</button>
+      <button id="kiStopp">Antwort abbrechen</button>
+      <button id="kiProtokoll">Unterhaltung herunterladen</button>
+    </div>
+    <p class="status">Die Unterhaltung bleibt nur, solange das Panel offen ist. Das JSON am Ende wird automatisch unten in „Ergebnis der KI einfügen“ übernommen.</p>
+  </section>
+
+  <section class="karte" id="einfuegenBox" hidden>
+    <h2 class="titel">Ergebnis der KI einfügen</h2>
+    <p class="status" id="einfuegenHinweis">JSON aus Cowork einfügen. „Ausführen und speichern“ prüft das JSON, zeigt die Vorschau und fragt vor dem Ausführen noch einmal nach.</p>
+    <div id="feedbackBox" class="karte" hidden>
+      <p id="feedbackText"></p>
+      <div class="knoepfe"><button id="feedbackWeiterBtn" class="primaer">Nächste App öffnen</button><button id="feedbackAbbrechenBtn">Feedback-Schritt abbrechen</button></div>
+    </div>
+    <div id="eingabeTeil">
+    <details class="karte"><summary>Was bedeuten die Codes?</summary>
+      <table><tbody>
+        <tr><td><b>OK</b></td><td>in Ordnung oder behoben: aus „Ausstehend“ entfernen (war die App offline: Feedback „darf wieder veröffentlicht werden“)</td></tr>
+        <tr><td><b>A1</b></td><td>Urheberrechtsverstoß: Feedback + offline (12 Wochen) → A2</td></tr>
+        <tr><td><b>A2</b></td><td>zweiter Hinweis, bleibt offline (12 Wochen) → A3</td></tr>
+        <tr><td><b>A3</b></td><td>löschen (nach A2 oder AX)</td></tr>
+        <tr><td><b>B1</b></td><td>kleiner Fehler: Hinweis, bleibt online (12 Wochen) → B2</td></tr>
+        <tr><td><b>B2</b></td><td>zweiter Hinweis, Offline angekündigt (12 Wochen) → B3</td></tr>
+        <tr><td><b>B3</b></td><td>offline, Löschung angekündigt (12 Wochen) → B4</td></tr>
+        <tr><td><b>B4</b></td><td>löschen (nach B3 oder BX)</td></tr>
+        <tr><td><b>C1</b></td><td>ohne Mehrwert: Feedback + offline (12 Wochen) → C2</td></tr>
+        <tr><td><b>C2</b></td><td>löschen (nach C1 oder CX)</td></tr>
+        <tr><td><b>AX/BX/CX</b></td><td>nach A1 (oder A2)/B3/C1 ohne Korrektur wieder veröffentlicht: sofort offline, Frist 8 Wochen → löschen (A3/B4/C2). Wird die App danach noch einmal veröffentlicht (auch unverändert): sofort löschen</td></tr>
+        <tr><td><b>Ex</b></td><td>eindeutiger Extremismus, stiller Alarm: App bleibt online, nur Eintrag im Stand, kein Feedback; der Vorstand prüft, ob angezeigt wird. Ohne Frist, steht bei jedem Scan oben</td></tr>
+        <tr><td><b>E1</b></td><td>schwerer Verdacht: sofort offline, kein Feedback; die Admins beraten, nach neuem Scan: Feedback, E2 oder OK. Ohne Frist</td></tr>
+        <tr><td><b>E2</b></td><td>bestätigt: App sofort löschen (vorher Nachweis sichern)</td></tr>
+      </tbody></table>
+      <p class="status">Nach Ablauf der Frist – oder wenn eine offline genommene App vorzeitig wieder online ist – kommt die App automatisch ins nächste Prüf-Paket. Teilweise behoben = gleiche Stufe noch einmal.</p>
+    </details>
+    <textarea id="jsonText" rows="8" placeholder='{"schema":"zps-entscheidung-1", ...}'></textarea>
+    <div class="knoepfe">
+      <button id="ausfuehrenBtn" class="primaer">Ausführen und speichern</button>
+      <button id="protokollBtn">Protokoll herunterladen (lokales Log)</button>
+    </div>
+    </div>
+    <div id="planBox"></div>
+    <div id="aufraeumBox" class="karte" hidden>
+      <p><b>Fertig?</b> Wenn alles ausgeführt ist, kopiere diesen Prompt und gib ihn in Cowork ein. Die KI leert dann Import und Output (das Backup bleibt).</p>
+      <div class="knoepfe"><button id="aufraeumBtn" class="primaer">Prompt zum Aufräumen von Import und Output kopieren</button><button id="schliessenBtn">Fertig – Kasten schließen</button></div>
+    </div>
+  </section>
+
+  <nav class="reiter" role="tablist">
+    <button role="tab" data-tab="aktuell" class="aktiv">Aktuell</button>
+    <button role="tab" data-tab="komplett">Komplett</button>
+    <button role="tab" data-tab="einstellungen">Einstellungen</button>
+  </nav>
+
+  <section class="tab" id="tab-aktuell">
+    <p class="status" id="aktuellInfo"></p>
+        <div class="form" id="formAktuell">
+      <label>Fälle zur manuellen Prüfung (1–30) <input type="number" id="anzahlAktuell" min="1" max="30" value="5"></label>
+      <p class="status breit">Die Prüfung liest so lange weiter, bis diese Zahl an Gelb/Rot-Fällen beisammen ist. Grüne zählen nicht mit.</p>
+      <div class="knoepfe"><button id="startAktuell" class="primaer">Prüfung starten</button></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-komplett" hidden>
+    <p class="status" id="komplettInfo"></p>
+        <div class="form" id="formKomplett">
+      <label>Fälle zur manuellen Prüfung (1–30) <input type="number" id="anzahlKomplett" min="1" max="30" value="5"></label>
+      <p class="status breit">Die Prüfung liest die IDs der Reihe nach, bis diese Zahl an Gelb/Rot-Fällen beisammen ist.</p>
+      <div class="knoepfe"><button id="startKomplett" class="primaer">Prüfung starten</button><button id="startKomplettC" title="Eigene Position ab ID 0: sucht nur Fälle, die sofort offline gehen (A1)">Komplett nur ©</button></div>
+      <p class="status breit" id="komplettCInfo"></p>
+      <p class="status breit"><b>Komplett nur ©</b> zählt nur Fälle, die sofort offline gehen: Verlag/Lehrwerk, Pixabay &amp; andere Eigen-Lizenz-Anbieter, Bezahl-Anbieter/Wasserzeichen, Lizenz „C“. Fehlende Angaben und NC/ND zählen hier nicht – die findet die normale Komplett-Prüfung.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="tab" id="tab-einstellungen" hidden>
+      <div class="form">
+        <p class="status breit"><b>KI direkt im Panel</b> (statt Cowork oder Chat-Paket): Claude oder OpenAI mit eigenem API-Schlüssel, oder eine Offline-KI auf deinem Rechner (Ollama, LM Studio). Der Schlüssel bleibt nur in diesem Browser gespeichert. Daten an die KI: Chat-Paket ohne Autorennamen und die Bilder mit Bedenken.</p>
+        <label>KI <select id="kiAnbieter">
+          <option value="aus">aus (nur Cowork / Chat-Paket)</option>
+          <option value="anthropic">Claude (API-Schlüssel)</option>
+          <option value="openai">OpenAI / ChatGPT (API-Schlüssel)</option>
+          <option value="lokal">Offline-KI (Ollama, LM Studio …)</option>
+        </select></label>
+        <label>Modell <input type="text" id="kiModell" placeholder="z. B. claude-sonnet-4-5"></label>
+        <label id="kiSchluesselBox">API-Schlüssel <input type="password" id="kiSchluessel" autocomplete="off" placeholder="sk-…"></label>
+        <label id="kiUrlBox">Adresse der Offline-KI (OpenAI-kompatibel) <input type="text" id="kiUrl" placeholder="http://localhost:11434/v1"></label>
+        <label class="breit"><input type="checkbox" id="kiInternet"> Internet für die KI: Quellen öffnen und suchen (empfohlen, auch bei Offline-KI; Chrome fragt einmal nach dem Recht „alle Websites lesen“)</label>
+        <p class="status breit">Offline-KI: Ollama installieren, ein Modell mit Bildverständnis und Werkzeugen laden (z. B. <code>ollama pull qwen2.5vl:7b</code>), Adresse <code>http://localhost:11434/v1</code>. LM Studio: Server starten, Adresse <code>http://localhost:1234/v1</code>. Kleine lokale Modelle prüfen schwächer als Claude oder GPT – Ergebnisse besonders genau ansehen.</p>
+        <div class="knoepfe"><button id="kiSpeichern">KI-Einstellungen speichern</button><button id="kiTesten">Verbindung testen</button></div>
+      </div>
+    <div class="form">
+      <p class="status breit"><b>Projektordner für Pakete</b> (der Ordner mit Import, Output und Backup): Das KI-Paket wird dann direkt in Import abgelegt und entpackt, statt im Download-Ordner zu landen. Fragt Chrome nach einem Neustart nach dem Zugriff, öffnet sich einmal ein kleiner Tab: dort klicken und „Bei jedem Besuch zulassen“ wählen – danach läuft die Ablage unsichtbar.</p>
+      <p class="status breit" id="ordnerName"></p>
+      <div class="knoepfe"><button id="ordnerBtn">Projektordner wählen …</button><button id="ordnerVergessenBtn" hidden>Ordner vergessen</button></div>
+    </div>
+    <div class="form">
+      <label>Dein Name (erscheint in der Mail-Signatur: „Viele Grüße, … vom Admin-Team von ZUMApps“) <input type="text" id="prueferName" maxlength="80"></label>
+      <div class="knoepfe"><button id="nameBtn">Name speichern</button></div>
+    </div>
+    <div class="form" id="startDatumBox" hidden>
+      <label>Startdatum für „Aktuell“ (nur bei leerem Stand nötig) <input type="date" id="startDatum"></label>
+    </div>
+    <div class="form">
+      <p class="status breit"><b>Stand-App umziehen</b> (nur nötig, wenn die Stand-App neu hochgeladen wurde). Alle Admins brauchen danach dieselbe ID. Die neue App muss den Stand-Text (ZPS2) und die Anbieterlisten enthalten.<br>Aktuelle Stand-App: <a id="standLink" href="https://apps.zum.de/apps/48601" target="_blank" rel="noreferrer">https://apps.zum.de/apps/48601</a> · <a id="standEditLink" href="https://apps.zum.de/apps/48601/edit" target="_blank" rel="noreferrer">bearbeiten</a></p>
+      <label>Neue ID der Stand-App <input type="text" id="neueStandId" inputmode="numeric"></label>
+      <label>Zur Sicherheit noch einmal <input type="text" id="neueStandId2" inputmode="numeric"></label>
+      <div class="knoepfe"><button id="standIdBtn">Stand-App-ID ändern</button></div>
+    </div>
+  </section>
+
+  <section class="laufbox">
+    <progress id="fortschritt" value="0" max="1" hidden></progress>
+    <div id="fortschrittText" class="status"></div>
+    <div class="knoepfe"><button id="abbrechen" disabled>Abbrechen</button></div>
+  </section>
+
+  <section id="ergebnis" hidden>
+    <div id="zusammenfassung"></div>
+    <div class="knoepfe"><button id="dlBericht">Übersicht aller geprüften Apps (HTML, optional)</button></div>
+  </section>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

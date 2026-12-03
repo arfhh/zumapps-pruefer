@@ -1,0 +1,49 @@
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f23;--muted:#5b6670;--line:#d0d7de;--acc:#0b57d0;--card:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--fg:#e6e9ec;--muted:#9aa5ae;--line:#333b42;--acc:#8ab4f8;--card:#1d2226}}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;margin:0 auto;padding:12px;max-width:760px}
+h1{font-size:1.3rem;margin:0}h1 small{color:var(--muted);font-weight:400;font-size:.8rem}
+.hinweis{color:var(--muted);margin:.3em 0 1em}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}.breit,.check,.knoepfe,details{grid-column:1/-1}
+.check{flex-direction:row;align-items:center;gap:8px}
+input[type=text],input[type=date],input[type=number],textarea{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px;font:inherit;width:100%;box-sizing:border-box}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+button.primaer{background:var(--acc);color:#fff;border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+progress{width:100%}.status{color:var(--muted);min-height:1.4em}
+.meldung{background:#fff3cd;color:#4a3b00;border:1px solid #e0c668;border-radius:6px;padding:8px 12px;margin:8px 0}
+.meldung.fehler{background:#fde7e7;color:#5c1111;border-color:#e08a8a}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;word-break:break-all}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+.karte{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.reiter{display:flex;gap:4px;margin:14px 0 8px;border-bottom:1px solid var(--line)}
+.reiter button{border-radius:6px 6px 0 0;border-bottom:none}.reiter button.aktiv{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;font-size:.9rem}
+tr.abgelehnt td{background:#fde7e7;color:#5c1111}tr.loeschen td:nth-child(3){font-weight:700;color:#a40000}
+.tab .form{margin-top:8px}
+
+.schritte{margin:6px 0 4px;padding-left:20px;color:var(--muted)}
+
+.zaehler{font-size:15px;margin:0 0 6px}
+.zaehler b{font-size:18px;color:#0b57d0}
+.zaehler b.ok{color:#188038}
+.zaehler b.offen{color:#b06000}
+.zaehler .faellig{color:#b06000;font-size:13px}
+
+[hidden]{display:none!important}
+.fbtext{max-width:420px;white-space:normal;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:4px}
+
+h2.titel{font-size:1.05rem;margin:0 0 6px}
+.laufbox{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 0;margin-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;max-width:min(92vw,640px);background:#1b1f23;color:#fff;border-radius:8px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:50;cursor:pointer}
+.toast.fehler{background:#a40000}
+.toast::after{content:" ✕";opacity:.6}
+button.geklickt{outline:2px solid var(--acc);outline-offset:1px}
+
+/* KI im Panel (0.12.0) */
+.kilog { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.kilog .ki, .kilog .ich, .kilog .wz { padding: 6px 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
+.kilog .ki { background: #eef3fb; }
+.kilog .ich { background: #eef8ee; align-self: flex-end; max-width: 85%; }
+.kilog .wz { color: #666; font-size: 12px; font-style: italic; }
+#kiEingabe { width: 100%; box-sizing: border-box; }

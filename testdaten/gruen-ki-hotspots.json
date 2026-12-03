@@ -1,0 +1,23 @@
+{
+ "_besitzer": "ImageHotspots",
+ "content": {
+  "library": "H5P.ImageHotspots 1.10",
+  "metadata": {
+   "title": "Hotspots",
+   "license": "U"
+  },
+  "params": {
+   "image": {
+    "path": "images/ki-1.png",
+    "mime": "image/png",
+    "copyright": {
+     "license": "CC BY",
+     "version": "4.0",
+     "author": "ChatGPT",
+     "source": "https://chatgpt.com/c/abcd-1234",
+     "title": "Zelle"
+    }
+   }
+  }
+ }
+}

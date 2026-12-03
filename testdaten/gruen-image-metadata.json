@@ -1,0 +1,26 @@
+{
+ "content": {
+  "library": "H5P.Image 1.1",
+  "metadata": {
+   "title": "Karte",
+   "license": "CC BY-SA",
+   "licenseVersion": "3.0",
+   "authors": [
+    {
+     "name": "TUBS",
+     "role": "Author"
+    }
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Karte.svg"
+  },
+  "params": {
+   "file": {
+    "path": "images/karte.svg",
+    "mime": "image/svg+xml",
+    "copyright": {
+     "license": "U"
+    }
+   }
+  }
+ }
+}

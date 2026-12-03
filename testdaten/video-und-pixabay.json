@@ -1,0 +1,40 @@
+{
+ "interactiveVideo": {
+  "video": {
+   "library": "H5P.Video 1.6",
+   "metadata": {
+    "title": "Video",
+    "license": "U"
+   },
+   "params": {
+    "sources": [
+     {
+      "path": "https://www.youtube.com/watch?v=abc",
+      "mime": "video/YouTube"
+     }
+    ]
+   }
+  }
+ },
+ "bild": {
+  "library": "H5P.Image 1.1",
+  "metadata": {
+   "title": "Katze",
+   "license": "CC0 1.0",
+   "authors": [
+    {
+     "name": "someone"
+    }
+   ],
+   "source": "https://pixabay.com/photos/cat-5001234/"
+  },
+  "params": {
+   "file": {
+    "path": "images/cat.jpg",
+    "copyright": {
+     "license": "U"
+    }
+   }
+  }
+ }
+}

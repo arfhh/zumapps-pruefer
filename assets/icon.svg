@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a73e8"/><stop offset="1" stop-color="#0b3d91"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <!-- Karte mit Bild (die App) -->
+  <rect x="16" y="22" width="76" height="62" rx="9" fill="#fff"/>
+  <circle cx="36" cy="40" r="7" fill="#f2b705"/>
+  <path d="M16 78 L40 52 L56 68 L68 56 L92 80 L92 75 Q92 84 83 84 L25 84 Q16 84 16 75 Z" fill="#9bb7e8"/>
+  <!-- Lupe, Rand dreiteilig in Ampelfarben -->
+  <g transform="translate(80 82) rotate(-90)" fill="none" stroke-width="11">
+    <circle r="25" stroke="#2e9e5b" stroke-dasharray="52.4 104.7" stroke-dashoffset="0"/>
+    <circle r="25" stroke="#f2b705" stroke-dasharray="52.4 104.7" stroke-dashoffset="-52.4"/>
+    <circle r="25" stroke="#e53935" stroke-dasharray="52.4 104.7" stroke-dashoffset="-104.7"/>
+  </g>
+  <circle cx="80" cy="82" r="19.5" fill="#fff" fill-opacity=".92"/>
+  <path d="M71 83 l7 7 l13 -15" fill="none" stroke="#0b3d91" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="98" y1="100" x2="112" y2="114" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</svg>

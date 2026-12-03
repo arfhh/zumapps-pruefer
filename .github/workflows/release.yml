@@ -1,0 +1,18 @@
+# Bei jedem Tag v* (z. B. v0.15.5) entsteht ein GitHub-Release mit den festen ZIPs.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/zumapps-pruefer.zip dist/3-zumapps-pruefung.zip \
+            --title "ZUMApps-Prüfer ${GITHUB_REF_NAME#v}" --generate-notes
